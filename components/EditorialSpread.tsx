@@ -4,8 +4,25 @@ import { motion } from 'framer-motion'
 import Image from 'next/image'
 import Link from 'next/link'
 
+interface SpreadImage {
+  src: string
+  alt: string
+  span: string
+  aspect?: string
+  link?: string
+}
+
+interface Spread {
+  id: number
+  title: string
+  subtitle: string
+  description: string
+  images: SpreadImage[]
+  layout: string
+}
+
 // Photo placeholders - Replace with your own photos!
-const spreads = [
+const spreads: Spread[] = [
   {
     id: 1,
     title: 'MOMENTS',
