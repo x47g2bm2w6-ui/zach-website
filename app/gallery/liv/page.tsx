@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, useEffect, useCallback } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import Image from 'next/image'
 import Link from 'next/link'
@@ -33,13 +33,41 @@ export default function LivGallery() {
   const nextPhoto = () => setSelectedPhoto((prev) => prev !== null ? (prev + 1) % photos.length : 0)
   const prevPhoto = () => setSelectedPhoto((prev) => prev !== null ? (prev - 1 + photos.length) % photos.length : 0)
 
+  // Preload adjacent images for faster navigation
+  useEffect(() => {
+    if (selectedPhoto !== null) {
+      const nextIndex = (selectedPhoto + 1) % photos.length
+      const prevIndex = (selectedPhoto - 1 + photos.length) % photos.length
+      const next2Index = (selectedPhoto + 2) % photos.length
+      
+      // Preload next, previous, and 2 ahead
+      const preloadImages = [photos[nextIndex], photos[prevIndex], photos[next2Index]]
+      preloadImages.forEach(src => {
+        const img = new window.Image()
+        img.src = src
+      })
+    }
+  }, [selectedPhoto])
+
+  // Keyboard navigation
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (selectedPhoto === null) return
+      if (e.key === 'ArrowRight') nextPhoto()
+      if (e.key === 'ArrowLeft') prevPhoto()
+      if (e.key === 'Escape') closeLightbox()
+    }
+    window.addEventListener('keydown', handleKeyDown)
+    return () => window.removeEventListener('keydown', handleKeyDown)
+  }, [selectedPhoto])
+
   return (
     <main className="min-h-screen bg-brand-gray">
       {/* Header */}
       <header className="fixed top-0 left-0 right-0 z-40 bg-brand-gray/80 backdrop-blur-sm">
         <div className="px-6 md:px-10 lg:px-20 py-6 flex justify-between items-center">
           <Link 
-            href="/"
+            href="/#portfolio"
             className="flex items-center gap-3 text-brand-navy hover:text-brand-sage transition-colors"
           >
             <ArrowLeft size={20} />
@@ -96,6 +124,7 @@ export default function LivGallery() {
               src={photos[0]}
               alt="Liv portrait"
               fill
+              priority
               className="object-cover group-hover:scale-105 transition-transform duration-700"
               sizes="(max-width: 768px) 100vw, 66vw"
             />
@@ -112,6 +141,7 @@ export default function LivGallery() {
               src={photos[1]}
               alt="Liv portrait"
               fill
+              priority
               className="object-cover group-hover:scale-105 transition-transform duration-700"
               sizes="(max-width: 768px) 100vw, 33vw"
             />
@@ -141,25 +171,14 @@ export default function LivGallery() {
           ))}
         </div>
 
-        {/* Third Row - Full Width with Quote */}
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-6 mb-4 md:mb-6 items-center">
-          <motion.div
-            initial={{ opacity: 0, x: -30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="md:col-span-4 py-8 md:py-0"
-          >
-            <p className="text-brand-navy/60 font-light text-2xl md:text-3xl leading-relaxed italic border-l-2 border-brand-sage pl-6">
-              "Every portrait tells a story waiting to be discovered."
-            </p>
-          </motion.div>
+        {/* Third Row - Full Width */}
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-6 mb-4 md:mb-6">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.1 }}
-            className="md:col-span-8 relative aspect-[16/9] cursor-pointer overflow-hidden group rounded-lg"
+            transition={{ duration: 0.6 }}
+            className="md:col-span-12 relative aspect-[16/9] cursor-pointer overflow-hidden group rounded-lg"
             onClick={() => openLightbox(5)}
           >
             <Image
@@ -167,7 +186,7 @@ export default function LivGallery() {
               alt="Liv portrait"
               fill
               className="object-cover group-hover:scale-105 transition-transform duration-700"
-              sizes="(max-width: 768px) 100vw, 66vw"
+              sizes="100vw"
             />
           </motion.div>
         </div>
@@ -339,6 +358,7 @@ export default function LivGallery() {
                 alt={`Liv portrait ${selectedPhoto + 1}`}
                 width={1200}
                 height={1800}
+                priority
                 className="max-h-[85vh] w-auto h-auto object-contain rounded-lg"
                 sizes="100vw"
               />

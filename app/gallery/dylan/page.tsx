@@ -1,13 +1,34 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import Image from 'next/image'
 import Link from 'next/link'
 import { ArrowLeft, X, ChevronLeft, ChevronRight } from 'lucide-react'
 
 const photos = [
-  { src: '/images/Gallery 3 (Dylan)/DSC04209.jpg', alt: 'Dylan 1' },
+  { src: '/images/Gallery 3 (Dylan)/DSC04152.jpg', alt: 'Headshot 1' },
+  { src: '/images/Gallery 3 (Dylan)/DSC04056.jpg', alt: 'Headshot 2' },
+  { src: '/images/Gallery 3 (Dylan)/DSC04102.jpg', alt: 'Headshot 3' },
+  { src: '/images/Gallery 3 (Dylan)/DSC04104.jpg', alt: 'Headshot 4' },
+  { src: '/images/Gallery 3 (Dylan)/DSC04113.jpg', alt: 'Headshot 5' },
+  { src: '/images/Gallery 3 (Dylan)/DSC04157.jpg', alt: 'Headshot 6' },
+  { src: '/images/Gallery 3 (Dylan)/DSC04158.jpg', alt: 'Headshot 7' },
+  { src: '/images/Gallery 3 (Dylan)/DSC04184.jpg', alt: 'Headshot 8' },
+  { src: '/images/Gallery 3 (Dylan)/DSC04206.jpg', alt: 'Headshot 9' },
+  { src: '/images/Gallery 3 (Dylan)/DSC04209.jpg', alt: 'Headshot 10' },
+  { src: '/images/Gallery 3 (Dylan)/DSC04210.jpg', alt: 'Headshot 11' },
+  { src: '/images/Gallery 3 (Dylan)/DSC04225.jpg', alt: 'Headshot 12' },
+  { src: '/images/Gallery 3 (Dylan)/DSC04232.jpg', alt: 'Headshot 13' },
+  { src: '/images/Gallery 3 (Dylan)/DSC04245.jpg', alt: 'Headshot 14' },
+  { src: '/images/Gallery 3 (Dylan)/DSC04266.jpg', alt: 'Headshot 15' },
+  { src: '/images/Gallery 3 (Dylan)/DSC04317.jpg', alt: 'Headshot 16' },
+  { src: '/images/Gallery 3 (Dylan)/DSC04345.jpg', alt: 'Headshot 17' },
+  { src: '/images/Gallery 3 (Dylan)/DSC04356.jpg', alt: 'Headshot 18' },
+  { src: '/images/Gallery 3 (Dylan)/DSC04436.jpg', alt: 'Headshot 19' },
+  { src: '/images/Gallery 3 (Dylan)/DSC04448.jpg', alt: 'Headshot 20' },
+  { src: '/images/Gallery 3 (Dylan)/DSC04453.jpg', alt: 'Headshot 21' },
+  { src: '/images/Gallery 3 (Dylan)/DSC04467.jpg', alt: 'Headshot 22' },
 ]
 
 export default function DylanGallery() {
@@ -25,14 +46,41 @@ export default function DylanGallery() {
     }
   }
 
+  // Preload adjacent images for faster navigation
+  useEffect(() => {
+    if (selectedIndex !== null) {
+      const nextIndex = (selectedIndex + 1) % photos.length
+      const prevIndex = (selectedIndex - 1 + photos.length) % photos.length
+      const next2Index = (selectedIndex + 2) % photos.length
+      
+      const preloadImages = [photos[nextIndex].src, photos[prevIndex].src, photos[next2Index].src]
+      preloadImages.forEach(src => {
+        const img = new window.Image()
+        img.src = src
+      })
+    }
+  }, [selectedIndex])
+
+  // Keyboard navigation
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (selectedIndex === null) return
+      if (e.key === 'ArrowRight') goToNext()
+      if (e.key === 'ArrowLeft') goToPrevious()
+      if (e.key === 'Escape') setSelectedIndex(null)
+    }
+    window.addEventListener('keydown', handleKeyDown)
+    return () => window.removeEventListener('keydown', handleKeyDown)
+  }, [selectedIndex])
+
   return (
-    <main className="min-h-screen bg-black">
+    <main className="min-h-screen bg-white">
       {/* Header */}
       <header className="fixed top-0 left-0 right-0 z-40 p-6 md:p-10">
         <div className="flex justify-between items-center">
           <Link 
-            href="/#gallery" 
-            className="flex items-center gap-2 text-brand-cream hover:text-brand-orange transition-colors"
+            href="/#portfolio" 
+            className="flex items-center gap-2 text-brand-navy hover:text-brand-sage transition-colors"
           >
             <ArrowLeft size={20} />
             <span className="editorial-thin text-xs">Back</span>
@@ -54,11 +102,11 @@ export default function DylanGallery() {
             <p className="editorial-thin text-brand-sage text-xs mb-4">
               Portrait Session
             </p>
-            <h1 className="editorial-display text-6xl md:text-8xl lg:text-9xl text-brand-cream mb-6">
+            <h1 className="editorial-display text-6xl md:text-8xl lg:text-9xl text-brand-navy mb-6">
               DYLAN
             </h1>
             <div className="editorial-rule mb-8" />
-            <p className="text-brand-cream/60 text-sm md:text-base font-light max-w-xl leading-relaxed">
+            <p className="text-brand-navy/60 text-sm md:text-base font-light max-w-xl leading-relaxed">
               Capturing authentic moments and genuine expressions through 
               intentional photography.
             </p>
@@ -80,12 +128,14 @@ export default function DylanGallery() {
                 className="magazine-image cursor-pointer mb-4 break-inside-avoid"
                 onClick={() => setSelectedIndex(index)}
               >
-                <div className="relative overflow-hidden bg-neutral-900">
+                <div className="relative overflow-hidden bg-neutral-100">
                   <Image
                     src={photo.src}
                     alt={photo.alt}
                     width={1200}
                     height={1600}
+                    priority={index < 6}
+                    loading={index < 6 ? 'eager' : 'lazy'}
                     className="w-full h-auto hover:scale-105 transition-transform duration-700"
                     sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
                   />
@@ -96,36 +146,17 @@ export default function DylanGallery() {
         </div>
       </section>
 
-      {/* Pull Quote */}
-      <section className="px-6 md:px-10 py-24 border-t border-brand-cream/10">
-        <div className="max-w-5xl mx-auto">
-          <motion.div
-            initial={{ opacity: 0, x: -40 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8 }}
-          >
-            <p className="pull-quote text-brand-cream">
-              "A photo lasts forever... why not make it a good one?"
-            </p>
-            <p className="editorial-thin text-brand-sage text-xs mt-6">
-              — Zach Totaro
-            </p>
-          </motion.div>
-        </div>
-      </section>
-
       {/* Footer */}
-      <footer className="px-6 md:px-10 py-12 border-t border-brand-cream/10">
+      <footer className="px-6 md:px-10 py-12 border-t border-brand-navy/10">
         <div className="max-w-7xl mx-auto flex justify-between items-center">
           <Link 
             href="/" 
-            className="editorial-display text-2xl text-brand-cream hover:text-brand-orange transition-colors"
+            className="editorial-display text-2xl text-brand-navy hover:text-brand-sage transition-colors"
           >
             Zach Totaro
           </Link>
           <p className="editorial-thin text-brand-sage text-xs">
-            © 2025
+            © 2026
           </p>
         </div>
       </footer>
@@ -137,47 +168,51 @@ export default function DylanGallery() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-50 bg-black/95 flex items-center justify-center"
+            className="fixed inset-0 z-50 bg-brand-navy/95 backdrop-blur-sm flex items-center justify-center"
             onClick={() => setSelectedIndex(null)}
           >
             <button
               onClick={() => setSelectedIndex(null)}
-              className="absolute top-6 right-6 p-2 text-brand-cream hover:text-brand-orange transition-colors z-10"
+              className="absolute top-6 right-6 z-50 p-2 text-brand-gray hover:text-white transition-colors"
             >
               <X size={32} />
             </button>
 
             <button
               onClick={(e) => { e.stopPropagation(); goToPrevious() }}
-              className="absolute left-4 md:left-8 p-2 text-brand-cream hover:text-brand-orange transition-colors z-10"
+              className="absolute left-4 md:left-8 top-1/2 -translate-y-1/2 z-50 p-2 text-brand-gray hover:text-white transition-colors"
             >
               <ChevronLeft size={40} />
             </button>
 
             <button
               onClick={(e) => { e.stopPropagation(); goToNext() }}
-              className="absolute right-4 md:right-8 p-2 text-brand-cream hover:text-brand-orange transition-colors z-10"
+              className="absolute right-4 md:right-8 top-1/2 -translate-y-1/2 z-50 p-2 text-brand-gray hover:text-white transition-colors"
             >
               <ChevronRight size={40} />
             </button>
 
             <motion.div
-              initial={{ scale: 0.9, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              exit={{ scale: 0.9, opacity: 0 }}
-              className="relative w-full h-full max-w-6xl max-h-[85vh] m-4"
+              key={selectedIndex}
+              initial={{ opacity: 0, scale: 0.95 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.95 }}
+              transition={{ duration: 0.3 }}
+              className="relative max-h-[85vh] max-w-[90vw] mx-4"
               onClick={(e) => e.stopPropagation()}
             >
               <Image
                 src={photos[selectedIndex].src}
                 alt={photos[selectedIndex].alt}
-                fill
-                className="object-contain"
+                width={1200}
+                height={1800}
+                priority
+                className="max-h-[85vh] w-auto h-auto object-contain rounded-lg"
                 sizes="100vw"
               />
             </motion.div>
 
-            <p className="absolute bottom-6 left-1/2 -translate-x-1/2 editorial-thin text-brand-sage text-xs">
+            <p className="absolute bottom-6 left-1/2 -translate-x-1/2 text-brand-gray/60 font-light text-sm">
               {selectedIndex + 1} / {photos.length}
             </p>
           </motion.div>
