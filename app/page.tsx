@@ -98,7 +98,7 @@ export default function Home() {
           initial={{ opacity: 0, x: 20 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.8, delay: 0.5 }}
-          className="absolute top-[55%] md:top-1/3 right-4 md:right-[12%] lg:right-[14%] z-20 max-w-[180px] md:max-w-[280px]"
+          className="absolute top-[62%] md:top-1/3 right-4 md:right-[12%] lg:right-[14%] z-20 max-w-[180px] md:max-w-[280px]"
         >
           <h2 
             className="text-brand-gray font-bold text-lg md:text-2xl lg:text-3xl leading-tight mb-4 md:mb-5"
