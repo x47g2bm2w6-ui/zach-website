@@ -50,7 +50,7 @@ export default function Home() {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.8, delay: 0.2 }}
-          className="absolute top-6 left-6 md:top-10 md:left-10 z-20"
+          className="absolute top-4 left-4 md:top-10 md:left-10 z-20"
         >
           <p className="text-brand-gray font-light text-xs tracking-[0.2em] uppercase">
             Zach <span className="text-brand-sage">Totaro</span>
@@ -62,7 +62,7 @@ export default function Home() {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.8, delay: 0.3 }}
-          className="absolute top-6 right-6 md:top-10 md:right-10 z-20 flex gap-6 md:gap-10"
+          className="absolute top-12 right-4 md:top-10 md:right-10 z-20 flex gap-4 md:gap-10"
         >
           <Link href="/gallery" className="text-brand-gray/70 hover:text-brand-gray font-light text-xs tracking-[0.15em] uppercase transition-colors">
             Portfolio
@@ -80,7 +80,7 @@ export default function Home() {
           initial={{ opacity: 0, x: -20 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.8, delay: 0.4 }}
-          className="absolute top-1/4 left-6 md:left-10 z-20"
+          className="absolute top-[12%] md:top-1/4 left-4 md:left-10 z-20"
         >
           <p className="text-brand-gray font-bold text-2xl md:text-3xl">2026</p>
           <div className="mt-4 pt-4 border-t border-brand-gray/20">
@@ -98,22 +98,22 @@ export default function Home() {
           initial={{ opacity: 0, x: 20 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.8, delay: 0.5 }}
-          className="absolute top-1/3 right-[10%] md:right-[12%] lg:right-[14%] z-20 max-w-[220px] md:max-w-[280px]"
+          className="absolute top-[55%] md:top-1/3 right-4 md:right-[12%] lg:right-[14%] z-20 max-w-[180px] md:max-w-[280px]"
         >
           <h2 
-            className="text-brand-gray font-bold text-xl md:text-2xl lg:text-3xl leading-tight mb-5"
+            className="text-brand-gray font-bold text-lg md:text-2xl lg:text-3xl leading-tight mb-4 md:mb-5"
             style={{ fontFamily: 'var(--font-poppins)' }}
           >
             Let's get you camera ready
           </h2>
           <a 
             href="#contact"
-            className="inline-flex items-center gap-3 bg-brand-sage text-brand-navy px-6 py-3 hover:bg-brand-gray transition-colors group"
+            className="inline-flex items-center gap-2 md:gap-3 bg-brand-sage text-brand-navy px-4 md:px-6 py-2 md:py-3 hover:bg-brand-gray transition-colors group"
           >
-            <span className="font-medium text-sm tracking-[0.1em] uppercase">
+            <span className="font-medium text-xs md:text-sm tracking-[0.1em] uppercase">
               Book Now
             </span>
-            <ArrowUpRight size={18} className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+            <ArrowUpRight size={16} className="md:w-[18px] md:h-[18px] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
           </a>
         </motion.div>
 
@@ -181,13 +181,13 @@ export default function Home() {
           </p>
         </motion.div>
 
-        {/* Scroll Down Indicator */}
+        {/* Scroll Down Indicator - Hidden on mobile */}
         <motion.a
           href="#portfolio"
           initial={{ opacity: 0, y: -10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 1 }}
-          className="absolute bottom-8 left-1/2 -translate-x-1/2 z-30 flex flex-col items-center gap-2 cursor-pointer group"
+          className="absolute bottom-8 left-1/2 -translate-x-1/2 z-30 hidden md:flex flex-col items-center gap-2 cursor-pointer group"
         >
           <span className="text-brand-gray/50 group-hover:text-brand-gray font-light text-[10px] tracking-[0.2em] uppercase transition-colors">
             Scroll Down
