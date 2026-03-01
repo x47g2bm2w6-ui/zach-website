@@ -735,14 +735,14 @@ export default function Home() {
         <div className="px-6 md:px-10 lg:px-20">
           <div className="flex flex-col md:flex-row justify-between items-center gap-6">
             {/* Logo/Name */}
-            <a href="#" className="group">
+            <Link href="/" className="group">
               <p 
                 className="font-bold text-2xl text-brand-gray group-hover:text-brand-sage transition-colors"
                 style={{ fontFamily: 'var(--font-poppins)' }}
               >
                 Zach Totaro
               </p>
-            </a>
+            </Link>
 
             {/* Navigation */}
             <nav className="flex gap-6 md:gap-10">

@@ -60,6 +60,15 @@ const galleries = [
     image: '/images/Portraits/10-15-24-5.jpg',
     photoCount: 16,
   },
+  {
+    id: 'events',
+    title: 'Events.',
+    subtitle: 'Wall Brawl 2025',
+    year: '2025',
+    category: 'Event Photography',
+    image: '/images/Wall Brawl/DSC02329.JPG',
+    photoCount: 47,
+  },
 ]
 
 export default function PortfolioGallery() {
